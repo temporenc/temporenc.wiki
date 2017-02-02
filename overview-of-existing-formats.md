@@ -10,7 +10,7 @@
     * storage size 8 bytes
     * optionally tz aware
   * timestamp with time zone
-    * like timestamg
+    * like timestamp
     * storage size 8 bytes (both with and without tzinfo which is weird)
       * https://stackoverflow.com/questions/28872761/time-zone-storage-in-postgresql-timestamps
   * date
