@@ -32,7 +32,7 @@
   * before mysql 5.6.4
     * YEAR 1 byte
     * DATE 3 bytes
-    * TIME 3 bytes 3 bytes + fractional seconds storage
+    * TIME 3 bytes
     * DATETIME 8 bytes
     * TIMESTAMP 4 bytes
   * as of mysql 5.6.4
