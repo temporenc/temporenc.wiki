@@ -1,0 +1,84 @@
+# database systems
+
+## postgresql
+
+* https://www.postgresql.org/docs/9.6/static/datatype-datetime.html
+* types
+  * timestamp
+    * microseconds precision (14 digits)
+    * year range 4713 BCE - 294276 CE
+    * storage size 8 bytes
+    * optionally tz aware
+  * timestamp with time zone
+    * like timestamg
+    * storage size 8 bytes (both with and without tzinfo which is weird)
+  * date
+    * storage 4 bytes
+    * storage size 4 bytes
+    * year range 4713 BCE - 5874897 CE
+  * time without time zone
+    * like timestamp
+    * storage 8 bytes
+  * time with time zone
+    * storage 12 bytes
+
+## mysql
+
+* microsecond precision
+  * https://dev.mysql.com/doc/refman/5.7/en/fractional-seconds.html
+  * ‘MySQL 5.7 has fractional seconds support for TIME, DATETIME, and TIMESTAMP values, with up to microseconds (6 digits) precision’
+* storage size
+  * https://dev.mysql.com/doc/refman/5.7/en/storage-requirements.html
+  * before mysql 5.6.4
+    * YEAR 1 byte
+    * DATE 3 bytes
+    * TIME 3 bytes 3 bytes + fractional seconds storage
+    * DATETIME 8 bytes
+    * TIMESTAMP 4 bytes
+  * as of mysql 5.6.4
+    * YEAR 1 byte
+    * DATE 3 bytes
+    * TIME 3 bytes + fractional seconds storage
+    * DATETIME 5 bytes + fractional seconds storage
+    * TIMESTAMP 4 bytes + fractional seconds storage
+    * fractional seconds
+      * precision 0: 0 bytes
+      * precision 1, 2: 1 byte
+      * precision 3, 4: 2 bytes
+      * precision 5, 6: 3 bytes
+* layout
+  * https://dev.mysql.com/doc/internals/en/date-and-time-data-type-representation.html
+  * TIME nonfractional part in 24 bits
+    * 1 bit sign
+    * 1 bit unused
+    * 10 bits hour
+    * 6 bits minute
+    * 6 bits second
+  * DATETIME nonfractional part in 40 bits
+    * 1 bit sign
+    * 17 bits year*13+month (year 0-9999, month 0-12)
+    * 5 bits day
+    * 5 bits hour
+    * 6 bits minute
+    * 6 bits second
+
+## mssql
+
+* datetime2 type
+  * up to 100ns precision (7 decimal digits)
+  * not tz aware
+  * storage size
+    * 6 bytes for precisions less than 3
+    * 7 bytes for precisions 3 and 4
+    * all other precisions require 8 bytes
+  * https://msdn.microsoft.com/en-us/library/bb677335.aspx
+* datetime type
+  * precision rounded to increments of .000, .003, or .007 seconds
+  * https://msdn.microsoft.com/en-us/library/ms187819.aspx
+  * storage size 8 bytes
+  * not tz aware
+
+## sqlite
+
+* millisecond precision
+* https://www.sqlite.org/lang_datefunc.html
