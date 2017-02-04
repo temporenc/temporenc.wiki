@@ -4,6 +4,10 @@
 
   * https://en.wikipedia.org/wiki/ISO_8601
 
+## utc
+
+  * https://en.wikipedia.org/wiki/Coordinated_Universal_Time
+
 ## tai
 
   * https://en.wikipedia.org/wiki/International_Atomic_Time
