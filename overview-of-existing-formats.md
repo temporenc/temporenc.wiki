@@ -143,3 +143,12 @@
 * http://ruby-doc.org/core-2.0.0/Time.html
 * 'Since Ruby 1.9.2, Time implementation uses a signed 63 bit integer, Bignum or Rational. The integer is a number of nanoseconds since the Epoch which can represent 1823-11-12 to 2116-02-20. When Bignum or Rational is used (before 1823, after 2116, under nanosecond), Time works slower as when integer is used.'
 
+
+# protocols
+
+## ntp
+
+* https://en.wikipedia.org/wiki/Network_Time_Protocol
+* precision
+  * 32 bit seconds
+  * 32 bit fractional seconds (233 picoseconds)
