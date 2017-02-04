@@ -87,6 +87,12 @@
 
 # programming languages
 
+## java
+
+* java 8
+  * nanosecond precision
+  * https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html
+
 ## python
 
 * https://docs.python.org/3/library/datetime.html
