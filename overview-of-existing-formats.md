@@ -83,3 +83,11 @@
 
 * millisecond precision
 * https://www.sqlite.org/lang_datefunc.html
+
+
+# programming languages
+
+## python
+
+* https://docs.python.org/3/library/datetime.html
+* the `datetime` classes have microsecond resolution
