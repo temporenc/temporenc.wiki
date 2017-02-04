@@ -1,3 +1,13 @@
+# standards
+
+## iso 8601
+
+  * https://en.wikipedia.org/wiki/ISO_8601
+
+## tai
+
+  * https://en.wikipedia.org/wiki/International_Atomic_Time
+
 # database systems
 
 ## postgresql
