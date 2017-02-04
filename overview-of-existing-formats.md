@@ -90,4 +90,4 @@
 ## python
 
 * https://docs.python.org/3/library/datetime.html
-* the `datetime` classes have microsecond resolution
+* the `datetime` classes have microsecond precision
